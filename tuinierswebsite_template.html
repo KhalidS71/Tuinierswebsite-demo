@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tuiniers — Premium Template (Verkoopklaar)</title>
+  <meta name="description" content="Premium, modern & minimalistische tuinierswebsite — verkoopklaar HTML-template.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --max-w:1200px; --accent:#1e8a4b; --accent-2:#0b6e3a; --muted:#6b6b6b;
+      --bg:#ffffff; --panel:#fbfcfb; --card-shadow:0 12px 36px rgba(10,15,20,0.06);
+      --radius:14px; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#fbfdfb 0%,#ffffff 100%);color:#0b0b0b}
+    a{color:inherit}
+    .wrap{max-width:var(--max-w);margin:48px auto;padding:0 24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0;position:sticky;top:0;background:rgba(255,255,255,0.7);backdrop-filter:blur(6px);z-index:40}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:58px;height:58px;border-radius:12px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px}
+    nav{display:flex;gap:18px}
+    nav a{font-weight:600;color:var(--muted);text-decoration:none;padding:8px;border-radius:10px;transition:all .18s}
+    nav a:hover{color:var(--accent);background:rgba(30,138,75,0.06)}
+
+    /* Hero */
+    .hero{margin-top:18px;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 420px;gap:26px;align-items:stretch}
+    .hero-left{background:var(--panel);padding:48px;border-radius:18px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;justify-content:center}
+    .kicker{font-weight:600;color:var(--accent);letter-spacing:0.6px;margin-bottom:12px}
+    .title{font-size:40px;line-height:1.02;margin:0 0 12px}
+    .lead{color:var(--muted);font-size:16px;margin-bottom:22px}
+    .hero-cta{display:flex;gap:12px}
+    .btn-primary{background:var(--accent);color:white;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(30,138,75,0.14);transition:transform .18s}
+    .btn-primary:hover{transform:translateY(-3px)}
+    .btn-ghost{border:1px solid #e6e9e6;padding:10px 16px;border-radius:12px;color:var(--muted);text-decoration:none}
+
+    .hero-right{position:relative;overflow:hidden;border-radius:18px;box-shadow:var(--card-shadow);background:linear-gradient(180deg,rgba(5,120,60,0.03),transparent)}
+    .hero-media{width:100%;height:100%;min-height:360px;background-image: url('images/hero.jpg');background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.2,.9,.25,1),filter .6s}
+    .hero-right:hover .hero-media{transform:translateY(-8px) scale(1.02)}
+
+    /* Sections */
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-top:36px}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+    .card{background:linear-gradient(180deg,#fff,#fbfffb);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(10,15,20,0.05);transition:transform .22s, box-shadow .22s, opacity .4s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(10,15,20,0.08)}
+    .card img{width:100%;height:220px;object-fit:cover;display:block}
+    .meta{padding:12px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:22px}
+    .plan{padding:22px;border-radius:12px;background:linear-gradient(180deg,#fff,#fafcf9);border:1px solid #f0f2f0}
+    .price{font-size:28px;font-weight:800;margin:8px 0}
+    .buy{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:700}
+
+    /* Footer */
+    footer{margin:46px 0 108px;color:var(--muted);text-align:center}
+
+    /* Modal / Lightbox */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(12,14,16,0.7);z-index:120}
+    .modal .box{max-width:92%;max-height:92%;border-radius:12px;overflow:hidden}
+    .modal img{width:100%;height:auto;display:block}
+    .close-btn{position:absolute;top:26px;right:26px;background:rgba(255,255,255,0.94);border-radius:999px;padding:6px 10px;cursor:pointer;font-weight:700}
+
+    /* Fade transitions */
+    .fade{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+    .fade.show{opacity:1;transform:none}
+
+    @media (max-width:1100px){.hero{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.pricing{grid-template-columns:1fr}}
+    @media (max-width:640px){.gallery{grid-template-columns:1fr}.title{font-size:28px}}
+
+    /* small helper */
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(30,138,75,0.12);color:var(--accent);font-weight:700}
+  </style>
+</head>
+<body>
+  <!--
+    BELANGRIJK:
+    - Plaats je afbeeldingen in een map 'images/' naast dit HTML-bestand.
+    - Vervang de voorbeeld-bestandsnamen hieronder (hero.jpg, logo.png, project-1.jpg, etc.).
+    - Deze template is verkoopklaar — voeg jouw logo en zakelijke gegevens toe.
+    - Wil je dat ik jouw geüploade afbeeldingen automatisch in deze HTML zet? Upload ze hier en ik vervang de paden.
+  -->
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <!-- HIER JE LOGO: zet images/logo.png in de images-map of wijzig de naam -->
+        <div class="logo"><img src="images/logo.png" alt="Logo" style="height:40px;display:block;border-radius:8px"></div>
+        <div style="line-height:1"><strong>Tuiniers</strong><div style="font-size:13px;color:var(--muted)">Premium tuinontwerp</div></div>
+      </div>
+      <nav>
+        <a href="#work">Werk</a>
+        <a href="#prijzen">Pakketten</a>
+        <a href="#galerij">Galerij</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero fade" id="hero">
+        <div class="hero-left">
+          <div class="kicker">Premium · Tuinontwerp</div>
+          <h1 class="title">Verander je buitenruimte in een tijdloze oase</h1>
+          <p class="lead">Minimalistisch ontwerp, duurzame keuze en onderhoudsarme beplanting. Voor particulieren en bedrijven die willen investeren in kwaliteit.</p>
+          <div class="hero-cta">
+            <a class="btn-primary" href="#contact">Vraag offerte</a>
+            <a class="btn-ghost" href="#work">Bekijk projecten</a>
+          </div>
+
+          <div style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="background:#fff;padding:12px;border-radius:10px;box-shadow:0 8px 20px rgba(10,15,20,0.04)"><strong>Gratis intake</strong><div class="muted">30 min consult</div></div>
+            <div style="background:#fff;padding:12px;border-radius:10px;box-shadow:0 8px 20px rgba(10,15,20,0.04)"><strong>Nazorg</strong><div class="muted">1 jaar onderhoudsadvies</div></div>
+          </div>
+        </div>
+
+        <div class="hero-right" style="min-height:360px">
+          <!-- HIER JE HERO AFBEELDING: zet images/hero.jpg -->
+          <div class="hero-media" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section id="work" class="fade">
+        <div class="section-title"><h3 style="margin:0">Recente projecten</h3><a href="#galerij" style="color:var(--accent);font-weight:700">Alle projecten →</a></div>
+        <div class="gallery" style="margin-top:12px">
+          <!-- Vervang de bestandsnamen hieronder door jouw foto's in images/ -->
+          <div class="card" data-full="images/project-1.jpg"><img src="images/project-1-thumb.jpg" alt="Project 1"><div class="meta"><strong>Stadstuin</strong><div class="muted">Compact, stijlvol</div></div></div>
+          <div class="card" data-full="images/project-2.jpg"><img src="images/project-2-thumb.jpg" alt="Project 2"><div class="meta"><strong>Moestuin</strong><div class="muted">Productief & mooi</div></div></div>
+          <div class="card" data-full="images/project-3.jpg"><img src="images/project-3-thumb.jpg" alt="Project 3"><div class="meta"><strong>Waterpartij</strong><div class="muted">Rust & balans</div></div></div>
+          <div class="card" data-full="images/project-4.jpg"><img src="images/project-4-thumb.jpg" alt="Project 4"><div class="meta"><strong>Dakterras</strong><div class="muted">Maximale beleving</div></div></div>
+        </div>
+      </section>
+
+      <section id="prijzen" class="fade">
+        <div class="section-title"><h3 style="margin:0">Pakketten</h3><div class="muted">Klaar om te kopen</div></div>
+        <div class="pricing">
+          <div class="plan">
+            <h3>Essentieel</h3>
+            <div class="price">€499</div>
+            <ul>
+              <li>Conceptontwerp</li>
+              <li>Beplantingsadvies</li>
+            </ul>
+            <a class="buy" href="#contact">Kies</a>
+          </div>
+
+          <div class="plan" style="border:2px solid rgba(30,138,75,0.12);box-shadow:0 18px 50px rgba(30,138,75,0.06)">
+            <h3>Meest gekozen</h3>
+            <div class="price">€1.299</div>
+            <ul>
+              <li>Ontwerp + 3 revisies</li>
+              <li>Materialenlijst</li>
+            </ul>
+            <a class="buy" href="#contact">Kies</a>
+          </div>
+
+          <div class="plan">
+            <h3>All-in</h3>
+            <div class="price">€2.499</div>
+            <ul>
+              <li>Projectmanagement</li>
+              <li>1 jaar nazorg</li>
+            </ul>
+            <a class="buy" href="#contact">Kies</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="galerij" class="fade">
+        <div class="section-title"><h3 style="margin:0">Galerij</h3><div class="muted">Curated collectie</div></div>
+        <div class="gallery" style="margin-top:12px">
+          <div class="card" data-full="images/roos-1.jpg"><img src="images/roos-1-thumb.jpg" alt="Rode roos"><div class="meta"><div class="muted">Rode roos — Juni</div></div></div>
+          <div class="card" data-full="images/tuinpad.jpg"><img src="images/tuinpad-thumb.jpg" alt="Tuinpad met lavendel"><div class="meta"><div class="muted">Lavendelpad</div></div></div>
+          <div class="card" data-full="images/veggie-bed.jpg"><img src="images/veggie-bed-thumb.jpg" alt="Moestuin"><div class="meta"><div class="muted">Moestuin</div></div></div>
+          <div class="card" data-full="images/hoekje.jpg"><img src="images/hoekje-thumb.jpg" alt="Zithoek"><div class="meta"><div class="muted">Gezellige zithoek</div></div></div>
+        </div>
+      </section>
+
+      <section id="contact" class="fade">
+        <h3>Contact & aanvraag</h3>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px">
+          <form style="background:var(--panel);padding:18px;border-radius:12px;box-shadow:var(--card-shadow)" onsubmit="event.preventDefault();alert('Bedankt — we nemen contact op (demo)')">
+            <label style="display:block;margin-bottom:12px">Naam<br><input required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e9ece9"></label>
+            <label style="display:block;margin-bottom:12px">Email<br><input type="email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e9ece9"></label>
+            <label style="display:block;margin-bottom:12px">Projectomschrijving<br><textarea required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e9ece9" rows="4"></textarea></label>
+            <button class="btn-primary" type="submit">Verstuur aanvraag</button>
+          </form>
+
+          <aside style="background:linear-gradient(180deg,#fff,#fbfffb);padding:18px;border-radius:12px;box-shadow:var(--card-shadow)">
+            <strong>Adres</strong>
+            <div class="muted" style="margin-top:8px">Voorbeeldstraat 12<br>1234 AB Dorp</div>
+            <div style="margin-top:12px"><strong>Telefoon</strong><div class="muted">06-12345678</div></div>
+            <div style="margin-top:14px"><strong>Openingsuren</strong><div class="muted">Ma–Vr 09:00–17:00</div></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- LICENSE / SALES INFO -->
+      <section style="margin-top:28px;padding:18px;border-radius:12px;background:#fff;border:1px solid #f1f3f1;box-shadow:0 8px 24px rgba(10,15,20,0.03)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <strong>Template licentie</strong>
+            <div class="muted" style="max-width:720px">Je mag deze template verkopen als deel van een dienst (bijv. maatwerk voor klanten). Als je de ruwe HTML als product wilt verkopen (bijv. op een marktplaats), voeg een eenvoudige licentie.txt toe bij je ZIP met jouw voorwaarden. Dit bestand bevat alle paden naar afbeeldingen die je moet vervangen.</div>
+          </div>
+          <div>
+            <span class="badge">Verkoopklaar</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="max-width:900px;margin:26px auto 0;color:var(--muted)">© "Jouw Naam" — Premium Tuinontwerp. Alle rechten voorbehouden.</div>
+    </footer>
+
+  </div>
+
+  <!-- Lightbox modal -->
+  <div class="modal" id="modal" role="dialog" aria-hidden="true">
+    <div class="close-btn" id="closeBtn">✕</div>
+    <div class="box"><img id="modalImg" src="" alt=""></div>
+  </div>
+
+  <script>
+    // Entrance fade-in
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.querySelectorAll('.fade').forEach((el,i)=>setTimeout(()=>el.classList.add('show'), 120*i));
+
+      // Lightbox for .card elements
+      const modal=document.getElementById('modal');
+      const modalImg=document.getElementById('modalImg');
+      const closeBtn=document.getElementById('closeBtn');
+      document.querySelectorAll('.card').forEach(c=>{
+        c.style.cursor='pointer';
+        c.addEventListener('click',()=>{
+          const src=c.dataset.full || c.querySelector('img').src;
+          modalImg.src=src; modalImg.alt=c.querySelector('img').alt||''; modal.style.display='flex'; modal.setAttribute('aria-hidden','false');
+        })
+      });
+      closeBtn.addEventListener('click',()=>{modal.style.display='none';modal.setAttribute('aria-hidden','true')});
+      modal.addEventListener('click',(e)=>{ if(e.target.id==='modal') {modal.style.display='none';modal.setAttribute('aria-hidden','true')} })
+
+      // small parallax effect on hero
+      const heroRt=document.querySelector('.hero-right');
+      const media=heroRt?.querySelector('.hero-media');
+      if(media){
+        heroRt.addEventListener('mousemove',e=>{
+          const rect=heroRt.getBoundingClientRect();
+          const dx=(e.clientX-rect.left)/rect.width - 0.5; const dy=(e.clientY-rect.top)/rect.height - 0.5;
+          media.style.transform = `translate(${dx*6}px, ${dy*-6}px) scale(1.02)`;
+        });
+        heroRt.addEventListener('mouseleave',()=>{media.style.transform='translateY(0)'});
+      }
+    });
+  </script>
+</body>
+</html>
